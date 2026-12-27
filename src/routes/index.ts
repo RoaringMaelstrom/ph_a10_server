@@ -20,6 +20,10 @@ import {
   notificationsRoutes,
 } from "../modules/notifications/notifications.routes.js"
 import { adminUsersRoutes } from "../modules/users/adminUsers.routes.js"
+import {
+  adminOrdersRoutes,
+  ordersRoutes,
+} from "../modules/orders/orders.routes.js"
 
 /**
  * Mounts every feature module under /api/v1.
@@ -40,6 +44,8 @@ const moduleRoutes: { path: string; route: Router }[] = [
   { path: "/admin/sellers", route: adminSellersRoutes },
   { path: "/notifications", route: notificationsRoutes },
   { path: "/admin/users", route: adminUsersRoutes },
+  { path: "/orders", route: ordersRoutes },
+  { path: "/admin/orders", route: adminOrdersRoutes },
 ]
 
 for (const { path, route } of moduleRoutes) {
