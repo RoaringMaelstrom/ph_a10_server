@@ -3,6 +3,7 @@ import type { RequestHandler } from "express"
 import { currentUser } from "../../middlewares/loadUser.js"
 import { parseBody, parseId, parseQuery } from "../../middlewares/validate.js"
 import { sendResponse } from "../../utils/sendResponse.js"
+import { searchListings, searchQuerySchema } from "./listings.search.js"
 import * as listings from "./listings.service.js"
 import {
   adminListQuerySchema,
@@ -13,6 +14,12 @@ import {
   removeSchema,
   reviewListingSchema,
 } from "./listings.validation.js"
+
+export const search: RequestHandler = async (req, res) => {
+  const { sort, page, limit, ...filters } = parseQuery(searchQuerySchema, req)
+  const { rows, meta } = await searchListings(filters, sort, { page, limit })
+  sendResponse(res, { data: rows, meta })
+}
 
 export const featured: RequestHandler = async (req, res) => {
   const { limit } = parseQuery(featuredQuerySchema, req)

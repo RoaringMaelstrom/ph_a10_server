@@ -5,6 +5,7 @@ import * as controller from "./listings.controller.js"
 
 export const listingsRoutes = Router()
 
+listingsRoutes.get("/", controller.search)
 listingsRoutes.get("/featured", controller.featured)
 listingsRoutes.get("/mine", ...sellerOnly, controller.listMine)
 listingsRoutes.get("/mine/:id", ...sellerOnly, controller.getMine)
