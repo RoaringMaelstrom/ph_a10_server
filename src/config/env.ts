@@ -6,6 +6,13 @@ import { z } from "zod"
  * New variables are added here as each phase needs them, so a missing
  * key fails fast with a clear message instead of breaking at request time.
  */
+/** `KEY=` in an env file means "not set". */
+const optionalKey = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v) => v || undefined)
+
 const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "production", "test"])
@@ -29,6 +36,10 @@ const envSchema = z.object({
         .filter(Boolean)
     )
     .pipe(z.array(z.url()).min(1)),
+  // The Next.js app that hosts BetterAuth: JWT issuer, audience and JWKS host.
+  BETTER_AUTH_URL: z
+    .url("BETTER_AUTH_URL must be the client's URL")
+    .transform((v) => v.replace(/\/+$/, "")),
 })
 
 const parsed = envSchema.safeParse(process.env)
