@@ -6,6 +6,10 @@ import {
   adminCategoriesRoutes,
   categoriesRoutes,
 } from "../modules/categories/categories.routes.js"
+import {
+  adminListingsRoutes,
+  listingsRoutes,
+} from "../modules/listings/listings.routes.js"
 
 /**
  * Mounts every feature module under /api/v1.
@@ -18,6 +22,8 @@ const moduleRoutes: { path: string; route: Router }[] = [
   { path: "/users", route: usersRoutes },
   { path: "/categories", route: categoriesRoutes },
   { path: "/admin/categories", route: adminCategoriesRoutes },
+  { path: "/listings", route: listingsRoutes },
+  { path: "/admin/listings", route: adminListingsRoutes },
 ]
 
 for (const { path, route } of moduleRoutes) {
