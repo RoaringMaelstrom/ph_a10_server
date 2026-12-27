@@ -32,6 +32,7 @@ import {
   adminReviewsRoutes,
   reviewsRoutes,
 } from "../modules/reviews/reviews.routes.js"
+import { statsRoutes } from "../modules/stats/stats.routes.js"
 
 /**
  * Mounts every feature module under /api/v1.
@@ -58,6 +59,7 @@ const moduleRoutes: { path: string; route: Router }[] = [
   { path: "/admin/payments", route: adminPaymentsRoutes },
   { path: "/reviews", route: reviewsRoutes },
   { path: "/admin/reviews", route: adminReviewsRoutes },
+  { path: "/stats", route: statsRoutes },
 ]
 
 for (const { path, route } of moduleRoutes) {
