@@ -1,11 +1,6 @@
 import "dotenv/config"
 import { z } from "zod"
 
-/**
- * Environment variables, validated once at startup.
- * New variables are added here as each phase needs them, so a missing
- * key fails fast with a clear message instead of breaking at request time.
- */
 /** `KEY=` in an env file means "not set". */
 const optionalKey = z
   .string()
@@ -13,6 +8,11 @@ const optionalKey = z
   .optional()
   .transform((v) => v || undefined)
 
+/**
+ * Environment variables, validated once at startup.
+ * New variables are added here as each phase needs them, so a missing
+ * key fails fast with a clear message instead of breaking at request time.
+ */
 const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "production", "test"])
@@ -47,6 +47,9 @@ const envSchema = z.object({
   // Only exists once the webhook endpoint does, which needs a deployed
   // server. Without it the webhook answers 503 and /payments/verify fulfils.
   STRIPE_WEBHOOK_SECRET: optionalKey,
+  // Without a key the assistant answers 503; everything else works.
+  GEMINI_API_KEY: optionalKey,
+  GEMINI_MODEL: optionalKey.transform((v) => v ?? "gemini-2.5-flash"),
 })
 
 const parsed = envSchema.safeParse(process.env)
