@@ -43,6 +43,10 @@ const envSchema = z.object({
   CLOUDINARY_CLOUD_NAME: z.string().trim().min(1),
   CLOUDINARY_API_KEY: z.string().trim().min(1),
   CLOUDINARY_API_SECRET: z.string().trim().min(1),
+  STRIPE_SECRET_KEY: z.string().trim().min(1),
+  // Only exists once the webhook endpoint does, which needs a deployed
+  // server. Without it the webhook answers 503 and /payments/verify fulfils.
+  STRIPE_WEBHOOK_SECRET: optionalKey,
 })
 
 const parsed = envSchema.safeParse(process.env)
@@ -60,4 +64,6 @@ export const env = {
   isProduction: parsed.data.NODE_ENV === "production",
   /** Allowed CORS origins (first entry is the primary client URL). */
   clientOrigins: parsed.data.CLIENT_URL,
+  /** The client's main URL, for links and redirects. */
+  clientUrl: parsed.data.CLIENT_URL[0]!,
 }

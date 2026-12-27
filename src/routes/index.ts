@@ -24,6 +24,10 @@ import {
   adminOrdersRoutes,
   ordersRoutes,
 } from "../modules/orders/orders.routes.js"
+import {
+  adminPaymentsRoutes,
+  paymentsRoutes,
+} from "../modules/payments/payments.routes.js"
 
 /**
  * Mounts every feature module under /api/v1.
@@ -46,6 +50,8 @@ const moduleRoutes: { path: string; route: Router }[] = [
   { path: "/admin/users", route: adminUsersRoutes },
   { path: "/orders", route: ordersRoutes },
   { path: "/admin/orders", route: adminOrdersRoutes },
+  { path: "/payments", route: paymentsRoutes },
+  { path: "/admin/payments", route: adminPaymentsRoutes },
 ]
 
 for (const { path, route } of moduleRoutes) {

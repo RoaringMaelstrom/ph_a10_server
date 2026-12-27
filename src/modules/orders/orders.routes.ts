@@ -6,6 +6,7 @@ import {
   buyerOnly,
   sellerOnly,
 } from "../../middlewares/access.js"
+import { refund } from "../payments/payments.controller.js"
 import * as controller from "./orders.controller.js"
 
 export const ordersRoutes = Router()
@@ -23,3 +24,4 @@ export const adminOrdersRoutes = Router()
 adminOrdersRoutes.use(...adminOnly)
 adminOrdersRoutes.get("/", controller.listForAdmin)
 adminOrdersRoutes.get("/:id", controller.getOne)
+adminOrdersRoutes.patch("/:id/refund", refund)

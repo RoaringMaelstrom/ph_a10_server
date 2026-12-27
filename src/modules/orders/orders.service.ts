@@ -11,6 +11,7 @@ import { ApiError } from "../../utils/ApiError.js"
 import { pageMeta, skipFor, type Page } from "../../utils/pagination.js"
 import { containsRegex } from "../../utils/query.js"
 import { notify } from "../notifications/notify.js"
+import { closeCheckout } from "../payments/checkout.service.js"
 import { purchaseLink, SALES_LINK } from "./orders.links.js"
 import {
   presentOrder,
@@ -261,6 +262,7 @@ export async function cancel(buyer: UserDoc, id: ObjectId) {
     { status: "cancelled", cancelledAt: new Date() },
     "Only unpaid orders can be cancelled"
   )
+  await closeCheckout(order)
   return presentOrder(order, "buyer")
 }
 
