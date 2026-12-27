@@ -40,6 +40,9 @@ const envSchema = z.object({
   BETTER_AUTH_URL: z
     .url("BETTER_AUTH_URL must be the client's URL")
     .transform((v) => v.replace(/\/+$/, "")),
+  CLOUDINARY_CLOUD_NAME: z.string().trim().min(1),
+  CLOUDINARY_API_KEY: z.string().trim().min(1),
+  CLOUDINARY_API_SECRET: z.string().trim().min(1),
 })
 
 const parsed = envSchema.safeParse(process.env)
