@@ -1,0 +1,49 @@
+import "dotenv/config"
+import { z } from "zod"
+
+/**
+ * Environment variables, validated once at startup.
+ * New variables are added here as each phase needs them, so a missing
+ * key fails fast with a clear message instead of breaking at request time.
+ */
+const envSchema = z.object({
+  NODE_ENV: z
+    .enum(["development", "production", "test"])
+    .default("development"),
+  PORT: z.coerce.number().int().positive().default(5000),
+  MONGODB_URI: z
+    .string()
+    .min(1, "MONGODB_URI is required")
+    .refine(
+      (v) => v.startsWith("mongodb://") || v.startsWith("mongodb+srv://"),
+      "MONGODB_URI must start with mongodb:// or mongodb+srv://"
+    ),
+  DB_NAME: z.string().min(1).default("bechedaw"),
+  CLIENT_URL: z
+    .string()
+    .min(1, "CLIENT_URL is required")
+    .transform((v) =>
+      v
+        .split(",")
+        .map((origin) => origin.trim().replace(/\/$/, ""))
+        .filter(Boolean)
+    )
+    .pipe(z.array(z.url()).min(1)),
+})
+
+const parsed = envSchema.safeParse(process.env)
+
+if (!parsed.success) {
+  const issues = parsed.error.issues
+    .map((issue) => `  - ${issue.path.join(".")}: ${issue.message}`)
+    .join("\n")
+  console.error(`Invalid environment variables:\n${issues}`)
+  throw new Error("Invalid environment variables")
+}
+
+export const env = {
+  ...parsed.data,
+  isProduction: parsed.data.NODE_ENV === "production",
+  /** Allowed CORS origins (first entry is the primary client URL). */
+  clientOrigins: parsed.data.CLIENT_URL,
+}
