@@ -16,6 +16,10 @@ import {
   sellerApplicationsRoutes,
 } from "../modules/sellerApplications/sellerApplications.routes.js"
 import { adminSellersRoutes } from "../modules/sellers/sellers.routes.js"
+import {
+  notificationsRoutes,
+} from "../modules/notifications/notifications.routes.js"
+import { adminUsersRoutes } from "../modules/users/adminUsers.routes.js"
 
 /**
  * Mounts every feature module under /api/v1.
@@ -34,6 +38,8 @@ const moduleRoutes: { path: string; route: Router }[] = [
   { path: "/seller-applications", route: sellerApplicationsRoutes },
   { path: "/admin/seller-applications", route: adminSellerApplicationsRoutes },
   { path: "/admin/sellers", route: adminSellersRoutes },
+  { path: "/notifications", route: notificationsRoutes },
+  { path: "/admin/users", route: adminUsersRoutes },
 ]
 
 for (const { path, route } of moduleRoutes) {
