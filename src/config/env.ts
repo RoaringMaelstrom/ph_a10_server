@@ -49,7 +49,7 @@ const envSchema = z.object({
   STRIPE_WEBHOOK_SECRET: optionalKey,
   // Without a key the assistant answers 503; everything else works.
   GEMINI_API_KEY: optionalKey,
-  GEMINI_MODEL: optionalKey.transform((v) => v ?? "gemini-2.5-flash"),
+  GEMINI_MODEL: optionalKey.transform((v) => v ?? "gemini-3.5-flash-lite"),
 })
 
 const parsed = envSchema.safeParse(process.env)
@@ -64,7 +64,10 @@ if (!parsed.success) {
 
 export const env = {
   ...parsed.data,
-  isProduction: parsed.data.NODE_ENV === "production",
+  // VERCEL is set on every deployment, even if NODE_ENV was copied from a
+  // local .env: error responses there must never include stack traces.
+  isProduction:
+    parsed.data.NODE_ENV === "production" || Boolean(process.env.VERCEL),
   /** Allowed CORS origins (first entry is the primary client URL). */
   clientOrigins: parsed.data.CLIENT_URL,
   /** The client's main URL, for links and redirects. */

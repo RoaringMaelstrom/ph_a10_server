@@ -5,7 +5,12 @@ import { env } from "../../config/env.js"
 import type { Turn } from "./ai.validation.js"
 
 const client = env.GEMINI_API_KEY
-  ? new GoogleGenAI({ apiKey: env.GEMINI_API_KEY })
+  ? new GoogleGenAI({
+      apiKey: env.GEMINI_API_KEY,
+      // Gemini is briefly overloaded now and then (503): try once more. The
+      // caller's abort signal still limits the total time.
+      httpOptions: { retryOptions: { attempts: 2 } },
+    })
   : null
 
 export const assistantEnabled = client !== null
