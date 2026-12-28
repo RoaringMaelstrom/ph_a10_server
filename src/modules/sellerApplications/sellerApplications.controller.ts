@@ -13,6 +13,15 @@ export const getMine: RequestHandler = async (req, res) => {
   sendResponse(res, { data: await applications.getMine(currentUser(req)) })
 }
 
+export const getDocument: RequestHandler = async (req, res) => {
+  const data = await applications.getDocumentLink(
+    currentUser(req),
+    parseId(req, "Document")
+  )
+  res.set("Cache-Control", "no-store")
+  sendResponse(res, { data })
+}
+
 export const submit: RequestHandler = async (req, res) => {
   const data = await applications.submit(
     currentUser(req),

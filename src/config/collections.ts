@@ -88,6 +88,7 @@ export type SellerApplicationDoc = {
   businessName: string | null
   businessDescription: string | null
   phone: string | null
+  /** Private file reference, not a link: see sellerDocuments.ts. */
   nidOrDocument: string | null
   status: "pending" | "approved" | "rejected"
   reviewedBy: ObjectId | null

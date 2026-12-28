@@ -10,7 +10,8 @@ marketplace. The Next.js client is a separate repository.
 - **Payments:** Stripe Checkout. Prices come from the database, and the webhook
   and the success page share one idempotent fulfilment. If two buyers pay for
   the same item, the second is refunded automatically.
-- **Images:** signed direct uploads to Cloudinary.
+- **Images:** signed direct uploads to Cloudinary. ID documents are stored
+  privately and open through links that expire after 5 minutes.
 - **Assistant:** Gemini reads the request, MongoDB finds the listings, and the
   reply is written from those rows only.
 

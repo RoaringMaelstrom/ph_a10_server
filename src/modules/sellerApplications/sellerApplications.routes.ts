@@ -9,6 +9,11 @@ import * as controller from "./sellerApplications.controller.js"
 
 export const sellerApplicationsRoutes = Router()
 sellerApplicationsRoutes.get("/me", ...authenticated, controller.getMine)
+sellerApplicationsRoutes.get(
+  "/:id/document",
+  ...authenticated,
+  controller.getDocument
+)
 sellerApplicationsRoutes.post("/", ...buyerOnly, controller.submit)
 
 /** Mounted at /admin/seller-applications. */

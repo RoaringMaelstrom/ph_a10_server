@@ -7,6 +7,7 @@ import {
 } from "../../config/collections.js"
 import { ApiError } from "../../utils/ApiError.js"
 import { notify } from "../notifications/notify.js"
+import { documentLink, isOwnDocument } from "./sellerDocuments.js"
 import type {
   ApplicationInput,
   ApplicationReview,
@@ -31,7 +32,25 @@ export async function getMine(user: UserDoc) {
   return latest ? toApplication(latest) : null
 }
 
+/** A short-lived link to the ID document, for the applicant and admins. */
+export async function getDocumentLink(viewer: UserDoc, id: ObjectId) {
+  const application = await (
+    await collection("sellerApplications")
+  ).findOne({ _id: id })
+  const allowed =
+    viewer.role === "admin" || application?.userId.equals(viewer._id)
+  if (!application?.nidOrDocument || !allowed) {
+    throw ApiError.notFound("Document not found")
+  }
+  return { url: documentLink(application.nidOrDocument) }
+}
+
 export async function submit(user: UserDoc, input: ApplicationInput) {
+  if (!isOwnDocument(input.nidOrDocument, user._id)) {
+    throw ApiError.badRequest("Validation failed", [
+      { path: "nidOrDocument", message: "Upload the document again" },
+    ])
+  }
   if (user.role === "seller" && user.sellerStatus === "approved") {
     throw ApiError.conflict("You’re already an approved seller")
   }

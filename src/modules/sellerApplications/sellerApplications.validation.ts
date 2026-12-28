@@ -1,6 +1,5 @@
 import { z } from "zod"
 
-import { cloudinaryUrl } from "../../utils/cloudinaryUrl.js"
 import {
   bdMobile,
   businessDescription,
@@ -12,7 +11,8 @@ export const applicationSchema = z.object({
   businessName,
   businessDescription,
   phone: bdMobile("Enter a mobile number we can reach you on"),
-  nidOrDocument: cloudinaryUrl("seller-documents"),
+  /** Reference to the uploaded document; the service checks whose it is. */
+  nidOrDocument: z.string(),
 })
 export type ApplicationInput = z.output<typeof applicationSchema>
 
