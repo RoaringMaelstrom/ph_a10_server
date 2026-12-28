@@ -3,7 +3,7 @@ import { z } from "zod"
 
 import { LIVE_STATUSES, type UserDoc } from "../../config/collections.js"
 import { pageMeta, pageParams, type Page } from "../../utils/pagination.js"
-import { findPage, summaryStages } from "../listings/listings.pipeline.js"
+import { findPage, savedStages } from "../listings/listings.pipeline.js"
 import { visibleTo } from "../listings/listings.visibility.js"
 
 export const wishlistQuerySchema = z.object(pageParams(12))
@@ -21,7 +21,7 @@ export async function listWishlist(user: UserDoc, page: Page) {
     await wishlistFilter(user),
     { createdAt: -1 },
     page,
-    [...summaryStages]
+    savedStages
   )
   return { rows, meta: pageMeta(page, total) }
 }

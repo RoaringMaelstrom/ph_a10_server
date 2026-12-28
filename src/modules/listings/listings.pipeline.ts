@@ -37,6 +37,12 @@ export const summaryStages: Document[] = [
   { $project: SUMMARY },
 ]
 
+/** Saved listings: buyers need to see which ones have been sold. */
+export const savedStages: Document[] = [
+  ...joinCategory,
+  { $project: { ...SUMMARY, status: 1 } },
+]
+
 /** A seller's own listing. */
 export const ownerStages: Document[] = [...joinCategory, { $project: OWNER }]
 
