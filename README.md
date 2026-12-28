@@ -3,10 +3,11 @@
 Express 5 + TypeScript + MongoDB API for Bechedaw.com, a community buy & sell
 marketplace. The Next.js client is a separate repository.
 
-- **Auth:** BetterAuth runs in the client. This API verifies its JWTs against
-  `<client>/api/auth/jwks` and reloads the user from MongoDB on every request,
-  so role changes and bans apply at once. Password hashes live in BetterAuth's
-  `account` collection, not in `users`.
+- **Auth:** BetterAuth runs in the client. This API verifies its JWTs with the
+  public key in the shared `jwks` collection, without calling the client, and
+  reloads the user from MongoDB on every request, so role changes and bans
+  apply at once. Password hashes live in BetterAuth's `account` collection, not
+  in `users`.
 - **Payments:** Stripe Checkout. Prices come from the database, and the webhook
   and the success page share one idempotent fulfilment. If two buyers pay for
   the same item, the second is refunded automatically.

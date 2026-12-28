@@ -36,7 +36,7 @@ const envSchema = z.object({
         .filter(Boolean)
     )
     .pipe(z.array(z.url()).min(1)),
-  // The Next.js app that hosts BetterAuth: JWT issuer, audience and JWKS host.
+  // The Next.js app that hosts BetterAuth: JWT issuer and audience.
   BETTER_AUTH_URL: z
     .url("BETTER_AUTH_URL must be the client's URL")
     .transform((v) => v.replace(/\/+$/, "")),

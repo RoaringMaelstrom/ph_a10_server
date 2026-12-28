@@ -203,7 +203,20 @@ export type ReviewDoc = {
   createdAt: Date
 }
 
+/**
+ * A key BetterAuth signs tokens with. The site creates and owns these; the
+ * API only reads the public half. (`privateKey` is left out on purpose.)
+ */
+export type JwkDoc = {
+  _id: ObjectId
+  /** The public JWK, as JSON. */
+  publicKey: string
+  alg?: string | null
+  expiresAt?: Date | null
+}
+
 type CollectionMap = {
+  jwks: JwkDoc
   users: UserDoc
   categories: CategoryDoc
   listings: ListingDoc
